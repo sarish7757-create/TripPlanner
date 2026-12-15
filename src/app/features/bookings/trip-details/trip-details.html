@@ -1,0 +1,44 @@
+<button type="button" class="back" (click)="goBack()">← Back</button>
+
+@if (trip(); as t) {
+  <article class="trip-details">
+    @if (t.imageUrl) {
+      <img [src]="t.imageUrl" [alt]="t.name" />
+    }
+
+    <h2>{{ t.name }}</h2>
+    <p><strong>Destination:</strong> {{ t.destination }}</p>
+    <p><strong>Date:</strong> {{ t.date | date: 'dd/MM/yyyy' }}</p>
+    <p><strong>Price per person:</strong> {{ t.price }}</p>
+    <p><strong>Registered people:</strong> {{ t.registeredCount }} / {{ t.maxPeople }}</p>
+    @if (t.description) {
+      <p>{{ t.description }}</p>
+    }
+
+    <section class="booking-area">
+      @if (myBooking(); as booking) {
+        <p>You are registered for {{ booking.people }} people.</p>
+        <button type="button" (click)="cancel()" [disabled]="isSending()">Cancel registration</button>
+      } @else if (t.isRegistrationClosed) {
+        <p>Registration for this trip is closed.</p>
+      } @else {
+        <label for="people">Number of people</label>
+        <input id="people" type="number" min="1" max="10" [formControl]="people" />
+        @if (people.invalid) {
+          <small class="error">Please enter between 1 and 10 people</small>
+        }
+        <button type="button" (click)="register()" [disabled]="people.invalid || isSending()">
+          Register
+        </button>
+      }
+    </section>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+  </article>
+} @else if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+} @else {
+  <p>Loading...</p>
+}

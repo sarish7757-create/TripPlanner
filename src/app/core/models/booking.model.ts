@@ -1,6 +1,7 @@
 // One booking (BookingDto)
 export interface Booking {
   id: number;
+  userId: string;
   people: number;
   createdAt: string;
   tripId: number;
