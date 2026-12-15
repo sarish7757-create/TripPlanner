@@ -1,0 +1,25 @@
+<section class="auth-page">
+  <h1>Login</h1>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <label for="name">Username</label>
+    <input id="name" type="text" formControlName="name" />
+    @if (loginForm.controls.name.touched && loginForm.controls.name.hasError('required')) {
+      <small class="error">Username is required</small>
+    }
+
+    <label for="password">Password</label>
+    <input id="password" type="password" formControlName="password" />
+    @if (loginForm.controls.password.touched && loginForm.controls.password.hasError('required')) {
+      <small class="error">Password is required</small>
+    }
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit" [disabled]="isLoading()">Login</button>
+  </form>
+
+  <p>Don't have an account? <a routerLink="/register">Register</a></p>
+</section>
