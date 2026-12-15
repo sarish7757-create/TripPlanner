@@ -11,7 +11,6 @@ export class AuthService {
   private router = inject(Router);
   private url = `${API_URL}/users`;
 
-  // the logged-in user (null = nobody is logged in)
   private currentUserSignal = signal<User | null>(null);
 
   //שומר את נתוני המשתמש הנוכחי ומאפשר גישה אליו בצורה קריאה בלבד
