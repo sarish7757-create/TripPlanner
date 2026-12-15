@@ -15,7 +15,7 @@ export class Login {
   private router = inject(Router);
 
   errorMessage = signal('');
-  isLoading = signal(false);
+  submitted = signal(false);
 
   loginForm = new FormGroup({
     name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
@@ -23,21 +23,18 @@ export class Login {
   });
 
   onSubmit(): void {
+     this.submitted.set(true);
+
     if (this.loginForm.invalid) {
-      this.loginForm.markAllAsTouched();
       return;
     }
 
     this.errorMessage.set('');
-    this.isLoading.set(true);
 
     this.authService.login(this.loginForm.getRawValue()).subscribe({
-      next: () => {
-        this.isLoading.set(false);
-        this.router.navigate(['/home']);
-      },
+      
+      next: () => { this.router.navigate(['/home']); },
       error: (err: HttpErrorResponse) => {
-        this.isLoading.set(false);
         if (err.status === 0) {
           this.errorMessage.set('Server is not available, please try again later');
         } else {

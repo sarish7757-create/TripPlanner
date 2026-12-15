@@ -1,0 +1,60 @@
+<section class="auth-page">
+  <h1>Register</h1>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+    <label for="id">ID</label>
+    <input id="id" type="text" formControlName="id" />
+    @if (submitted()) {
+      @if (registerForm.controls.id.hasError('required')) {
+        <small class="error">ID is required</small>
+      } @else if (registerForm.controls.id.hasError('pattern')) {
+        <small class="error">ID must be exactly 9 digits</small>
+      }
+    }
+
+    <label for="name">Username</label>
+    <input id="name" type="text" formControlName="name" />
+    @if (submitted()) {
+      @if (registerForm.controls.name.hasError('required')) {
+        <small class="error">Username is required</small>
+      } @else if (registerForm.controls.name.hasError('minlength')) {
+        <small class="error">Username must be at least 3 characters</small>
+      } @else if (registerForm.controls.name.hasError('maxlength')) {
+        <small class="error">Username must be at most 20 characters</small>
+      } @else if (registerForm.controls.name.hasError('pattern')) {
+        <small class="error">Only English letters, digits and underscore, no spaces</small>
+      }
+    }
+
+    <label for="password">Password</label>
+    <input id="password" type="password" formControlName="password" />
+    @if (submitted()) {
+      @if (registerForm.controls.password.hasError('required')) {
+        <small class="error">Password is required</small>
+      } @else if (registerForm.controls.password.hasError('minlength')) {
+        <small class="error">Password must be at least 8 characters</small>
+      } @else if (registerForm.controls.password.hasError('pattern')) {
+        <small class="error">Password must include uppercase, lowercase, digit and special character</small>
+      }
+    }
+
+    <label for="verifyPassword">Verify password</label>
+    <input id="verifyPassword" type="password" formControlName="verifyPassword" />
+    @if (submitted()) {
+      @if (registerForm.controls.verifyPassword.hasError('required')) {
+        <small class="error">Please verify your password</small>
+      } @else if (registerForm.hasError('passwordMismatch')) {
+        <small class="error">Passwords do not match</small>
+      }
+    }
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit">Register</button>
+  </form>
+
+  <p>Already have an account? <a routerLink="/login">Login</a></p>
+</section>
