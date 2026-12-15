@@ -1,0 +1,24 @@
+<h2>My Trips</h2>
+
+<!-- TODO: when friend's component is ready:
+<app-trip-filters (filterChange)="onFilterChange($event)" />
+-->
+
+@if (isLoading()) {
+  <p>Loading...</p>
+} @else if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+} @else if (shownTrips().length === 0) {
+  <p>No trips to show.</p>
+} @else {
+  <div class="trip-list">
+    @for (trip of shownTrips(); track trip.id) {
+      <!-- TEMP until trip-card is ready; then replace this <div> with:
+           <app-trip-card [trip]="trip" /> -->
+      <div class="temp-card">
+        <strong>{{ trip.name }}</strong> - {{ trip.destination }} - {{ trip.date | date: 'dd/MM/yyyy' }}
+        <a [routerLink]="['/home/trip-details', trip.id]">View</a>
+      </div>
+    }
+  </div>
+}

@@ -5,6 +5,7 @@ import { Home } from './features/layout/home/home';
 import { Welcome } from './features/layout/welcome/welcome';
 import { authGuard } from './core/auth.guard';
 import { TripDetails } from './features/bookings/trip-details/trip-details';
+import { MyTrips } from './features/bookings/my-trips/my-trips';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
@@ -15,7 +16,7 @@ export const routes: Routes = [
     children: [
       { path: '', component: Welcome },
       // { path: 'all-trips', component: AllTrips },               // friend
-      // { path: 'my-trips', component: MyTrips },                 // you, later
+       { path: 'my-trips', component: MyTrips },                 // you, later
        { path: 'trip-details/:id', component: TripDetails },     // you, later
     ], },
   { path: '', redirectTo: 'login', pathMatch: 'full' },
