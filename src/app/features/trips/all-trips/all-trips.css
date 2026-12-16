@@ -1,0 +1,16 @@
+/* cards side by side; as many columns as fit, each at least 240px wide */
+.trip-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.load-more {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.error {
+  color: #c0392b;
+}

@@ -1,1 +1,14 @@
-<p>trip-card works!</p>
+<article class="trip-card">
+  @if (trip().imageUrl) {
+    <img [src]="trip().imageUrl" [alt]="trip().name" />
+  } @else {
+    <div class="no-image">No image</div>
+  }
+
+  <div class="card-body">
+    <h3>{{ trip().name }}</h3>
+    <p class="destination">{{ trip().destination }}</p>
+
+    <a class="view" [routerLink]="['/home/trip-details', trip().id]">View trip</a>
+  </div>
+</article>

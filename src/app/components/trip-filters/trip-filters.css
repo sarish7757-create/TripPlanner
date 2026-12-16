@@ -1,0 +1,37 @@
+/* all the fields in one row; they wrap to the next line on a narrow screen */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f7f9fc;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9em;
+}
+
+input,
+select {
+  padding: 4px 6px;
+}
+
+input[type='number'] {
+  width: 100px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.error {
+  color: #c0392b;
+}

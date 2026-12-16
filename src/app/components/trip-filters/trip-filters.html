@@ -1,1 +1,52 @@
-<p>trip-filters works!</p>
+<form class="filters" [formGroup]="filterForm" (ngSubmit)="apply()">
+  <label>
+    Destination
+    <input type="text" formControlName="destination" placeholder="e.g. Eilat" />
+  </label>
+
+  <label>
+    From date
+    <input type="date" formControlName="fromDate" />
+  </label>
+
+  <label>
+    To date
+    <input type="date" formControlName="toDate" />
+  </label>
+
+  <label>
+    Min price
+    <input type="number" min="0" formControlName="minPrice" />
+  </label>
+
+  <label>
+    Max price
+    <input type="number" min="0" formControlName="maxPrice" />
+  </label>
+
+  <label>
+    Sort by
+    <select formControlName="sortBy">
+      <option value="">No sorting</option>
+      <option value="date">Date</option>
+      <option value="price">Price</option>
+    </select>
+  </label>
+
+  <label>
+    Direction
+    <select formControlName="sortDir">
+      <option value="asc">Low to high</option>
+      <option value="desc">High to low</option>
+    </select>
+  </label>
+
+  <div class="buttons">
+    <button type="submit">Apply</button>
+    <button type="button" (click)="clear()">Clear</button>
+  </div>
+</form>
+
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+}
