@@ -1,10 +1,11 @@
 <header class="site-header">
+    <span class="brand">✈ Trip Planner</span>
   <span class="user-name">Hello, {{ user()?.name }}</span>
 
   <nav>
     <a routerLink="all-trips" routerLinkActive="active">All Trips</a>
     <a routerLink="my-trips" routerLinkActive="active">My Trips</a>
-    <button type="button" (click)="logout()">Logout</button>
+    <button type="button" class="btn-secondary" (click)="logout()">Logout</button>
   </nav>
 </header>
 

@@ -10,12 +10,9 @@ export class TripsService {
   private http = inject(HttpClient);
   private url = `${API_URL}/trips`;
 
-  // GET api/trips?page=1&pageSize=6&destination=Eilat&sortBy=price ...
-  // brings one "page" of trips, not all of them at once,
-  // already filtered and sorted by the server
+  // GET api/trips?page=1&pageSize=10&destination=... - מביא עמוד אחד של טיולים, מסונן וממוין בשרת
   getPage(page: number, pageSize: number, filter: TripFilter): Observable<TripPage> {
-    // HttpParams can't be changed - set() returns a NEW object,
-    // so we always save the result back into params
+    // HttpParams לא משתנה - set() מחזיר אובייקט חדש, לכן שומרים בחזרה ב-params
     let params = new HttpParams().set('page', page).set('pageSize', pageSize);
 
     // add only the fields the user filled in

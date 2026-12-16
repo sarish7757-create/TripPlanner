@@ -2,10 +2,8 @@ import { Component, output, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { TripFilter } from '../../core/models/trip-filter.model';
 
-// Filter + sort bar. Used by "All Trips" and by "My Trips".
-// It does NOT filter and does NOT call the server -
-// it only tells the parent page what the user chose (output),
-// and the page decides what to do with it.
+// שורת סינון ומיון. משמשת ב-All Trips וב-My Trips.
+// לא מסננת ולא פונה לשרת - רק שולחת לדף מה המשתמש בחר, והדף מחליט מה לעשות
 @Component({
   imports: [ReactiveFormsModule],
   selector: 'app-trip-filters',
@@ -13,15 +11,12 @@ import { TripFilter } from '../../core/models/trip-filter.model';
   templateUrl: './trip-filters.html',
 })
 export class TripFilters {
-  // the parent page listens to this output, and gets the filter the user chose
-  // TODO: an output named filterChange, that sends a TripFilter to the parent page.
-  //       Hint: it looks like the input in trip-card, only with output<...>()
+  // הדף ההורה מאזין לזה ומקבל את הסינון
   filterChange = output<TripFilter>();
 
   errorMessage = signal('');
 
-  // one FormControl for every field in the form.
-  // nonNullable: after reset() the value goes back to '' and not to null
+  // FormControl לכל שדה. nonNullable: אחרי reset() הערך חוזר ל-'' ולא ל-null
   filterForm = new FormGroup({
     destination: new FormControl('', { nonNullable: true }),
     fromDate: new FormControl('', { nonNullable: true }),
@@ -32,8 +27,9 @@ export class TripFilters {
     sortDir: new FormControl<'asc' | 'desc'>('asc', { nonNullable: true }),
   });
 
-  // the "Apply" button
+  // כפתור Apply
   apply(): void {
+    // לוקח את כל הערכים מהטופס לאובייקט אחד
     const v = this.filterForm.getRawValue();
 
     // the same checks the server does - so the user gets a clear message

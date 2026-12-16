@@ -8,7 +8,7 @@ import { TripCard } from '../../../components/trip-card/trip-card';
 import { TripFilters } from '../../../components/trip-filters/trip-filters';
 
 // how many trips to bring from the server each time
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 10;
 
 @Component({
   imports: [TripCard, TripFilters],
@@ -23,21 +23,20 @@ export class AllTrips implements OnInit {
   // true when the logged-in user is an admin (a computed signal from the friend's AuthService)
   isAdmin = this.authService.isAdmin;
 
-  // all the trips loaded so far (page 1 + page 2 + ...)
+  // כל הטיולים שנטענו עד עכשיו (עמוד 1 + עמוד 2 + ...)
   trips = signal<Trip[]>([]);
 
-  // the last page we loaded, and how many pages the server has
+  // העמוד האחרון שנטען, וכמה עמודים יש בשרת
   private page = signal(0);
   private totalPages = signal(0);
 
-  // the filter + sort the user chose. {} = no filter
+  // הסינון והמיון שהמשתמש בחר. {} = בלי סינון
   private filter = signal<TripFilter>({});
 
   isLoading = signal(false);
   errorMessage = signal('');
 
-  // computed = calculated automatically from other signals.
-  // every time page or totalPages changes, hasMore is updated by itself
+  // computed מתעדכן לבד כש-page או totalPages משתנים
   hasMore = computed(() => this.page() < this.totalPages());
 
   // the request that is running now (so we can cancel it if a new one starts)
@@ -60,10 +59,8 @@ export class AllTrips implements OnInit {
   }
 
   private loadPage(page: number): void {
-    // if the previous request did not finish yet (e.g. the user changed the filter fast),
-    // cancel it - otherwise its old answer could arrive last and show the wrong trips
+    // מבטל בקשה קודמת שעוד לא חזרה, כדי שתשובה ישנה לא תדרוס סינון חדש
     this.loadSubscription?.unsubscribe();
-
     this.isLoading.set(true);
     this.errorMessage.set('');
 

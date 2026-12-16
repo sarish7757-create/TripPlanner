@@ -2,36 +2,26 @@
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
   align-items: flex-end;
-  padding: 12px;
-  margin-bottom: 16px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  background: #f7f9fc;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 label {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 0.9em;
-}
-
-input,
-select {
-  padding: 4px 6px;
 }
 
 input[type='number'] {
-  width: 100px;
+  width: 110px;
 }
 
 .buttons {
   display: flex;
   gap: 8px;
-}
-
-.error {
-  color: #c0392b;
 }
