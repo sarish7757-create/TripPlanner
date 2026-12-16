@@ -36,6 +36,7 @@ export class MyTrips {
         forkJoin(requests).subscribe({
           next: trips => {
             this.myTrips.set(trips);
+            //כשהטיולים הגיעו, השורה מסמנת "סיימנו לטעון". ההודעה נעלמת, והרשימה מופיעה.
             this.isLoading.set(false);
           },
           error: () => this.showError(),

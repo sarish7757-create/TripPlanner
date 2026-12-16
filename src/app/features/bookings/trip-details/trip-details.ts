@@ -42,6 +42,7 @@ export class TripDetails implements OnInit{
       return;
     }
     this.errorMessage.set('');
+    //נעילת הכפתור שלא יווצר הזמנה כפולה
     this.isSending.set(true);
 
     this.bookingsService.create(this.tripId(), this.people.value).subscribe({
