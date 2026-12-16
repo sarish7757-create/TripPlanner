@@ -1,0 +1,24 @@
+<h2>All Trips</h2>
+
+<app-trip-filters (filterChange)="onFilterChange($event)" />
+
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+} @else if (trips().length === 0 && !isLoading()) {
+  <p>No trips found.</p>
+}
+
+<div class="trip-list">
+  @for (trip of trips(); track trip.id) {
+    <app-trip-card [trip]="trip" />
+  }
+</div>
+
+<!-- under the list: "Loading..." while waiting, otherwise the button (only if there are more pages) -->
+<div class="load-more">
+  @if (isLoading()) {
+    <p>Loading...</p>
+  } @else if (hasMore()) {
+    <button type="button" (click)="loadMore()">Load more trips</button>
+  }
+</div>

@@ -6,6 +6,7 @@ import { Welcome } from './features/layout/welcome/welcome';
 import { authGuard } from './core/auth.guard';
 import { TripDetails } from './features/bookings/trip-details/trip-details';
 import { MyTrips } from './features/bookings/my-trips/my-trips';
+import { AllTrips } from './features/trips/all-trips/all-trips';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
@@ -15,7 +16,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       { path: '', component: Welcome },
-      // { path: 'all-trips', component: AllTrips },               // friend
+       { path: 'all-trips', component: AllTrips },
        { path: 'my-trips', component: MyTrips },                 // you, later
        { path: 'trip-details/:id', component: TripDetails },     // you, later
     ], },
