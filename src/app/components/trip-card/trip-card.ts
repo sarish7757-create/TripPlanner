@@ -2,8 +2,6 @@ import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Trip } from '../../core/models/trip.model';
 
-// One trip card. Used by "All Trips" and by "My Trips".
-// The card only shows the trip it gets - it never calls the server.
 @Component({
   imports: [RouterLink],
   selector: 'app-trip-card',

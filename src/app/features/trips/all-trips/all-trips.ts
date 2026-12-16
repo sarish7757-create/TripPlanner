@@ -7,7 +7,7 @@ import { TripCard } from '../../../components/trip-card/trip-card';
 import { TripFilters } from '../../../components/trip-filters/trip-filters';
 
 // how many trips to bring from the server each time
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 10;
 
 @Component({
   imports: [TripCard, TripFilters],
@@ -18,21 +18,15 @@ const PAGE_SIZE = 6;
 export class AllTrips implements OnInit {
   private tripsService = inject(TripsService);
 
-  // all the trips loaded so far (page 1 + page 2 + ...)
   trips = signal<Trip[]>([]);
 
-  // the last page we loaded, and how many pages the server has
   private page = signal(0);
   private totalPages = signal(0);
-
-  // the filter + sort the user chose. {} = no filter
   private filter = signal<TripFilter>({});
 
   isLoading = signal(false);
   errorMessage = signal('');
 
-  // computed = calculated automatically from other signals.
-  // every time page or totalPages changes, hasMore is updated by itself
   hasMore = computed(() => this.page() < this.totalPages());
 
   // the request that is running now (so we can cancel it if a new one starts)
@@ -55,10 +49,8 @@ export class AllTrips implements OnInit {
   }
 
   private loadPage(page: number): void {
-    // if the previous request did not finish yet (e.g. the user changed the filter fast),
-    // cancel it - otherwise its old answer could arrive last and show the wrong trips
+    
     this.loadSubscription?.unsubscribe();
-
     this.isLoading.set(true);
     this.errorMessage.set('');
 
