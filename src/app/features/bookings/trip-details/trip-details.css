@@ -1,32 +1,58 @@
+.back {
+  margin-bottom: 20px;
+}
+
 .trip-details {
-  max-width: 600px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  max-width: 760px;
+  overflow: hidden;
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
 }
 
 .trip-details img {
   width: 100%;
-  max-height: 320px;
+  height: 320px;
   object-fit: cover;
-  border-radius: 8px;
+  display: block;
 }
 
-.booking-area {
-  margin-top: 12px;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-width: 260px;
+.trip-details h2,
+.trip-details > p {
+  margin-left: 28px;
+  margin-right: 28px;
 }
 
-.back {
+.trip-details h2 {
+  margin-top: 24px;
   margin-bottom: 12px;
 }
 
-.error {
-  color: #c0392b;
+.trip-details > p {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.trip-details strong {
+  color: var(--navy);
+}
+
+.booking-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 320px;
+  margin: 24px 28px 28px;
+  padding: 20px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.booking-area p {
+  margin: 0;
+}
+
+.trip-details > .error {
+  margin: 0 28px 24px;
 }

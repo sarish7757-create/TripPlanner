@@ -1,4 +1,4 @@
-<button type="button" class="back" (click)="goBack()">← Back</button>
+<button type="button" class="back btn-secondary" (click)="goBack()">← Back</button>
 
 @if (trip(); as t) {
   <article class="trip-details">
@@ -18,7 +18,7 @@
     <section class="booking-area">
       @if (myBooking(); as booking) {
         <p>You are registered for {{ booking.people }} people.</p>
-        <button type="button" (click)="cancel()" [disabled]="isSending()">Cancel registration</button>
+        <button type="button" class="btn-danger" (click)="cancel()" [disabled]="isSending()">Cancel registration</button>
       } @else if (t.isRegistrationClosed) {
         <p>Registration for this trip is closed.</p>
       } @else {

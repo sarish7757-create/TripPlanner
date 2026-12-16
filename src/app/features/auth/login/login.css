@@ -1,9 +1,24 @@
-.auth-page {
-  max-width: 360px;
-  margin: 60px auto;
+:host {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb 50%, #0ea5e9);
+}
+
+.auth-page {
+  width: 100%;
+  max-width: 400px;
+  padding: 36px 32px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
 }
 
 form {
@@ -12,6 +27,12 @@ form {
   gap: 6px;
 }
 
-.error {
-  color: #c0392b;
+form button {
+  margin-top: 14px;
+  padding: 11px;
+}
+
+p {
+  text-align: center;
+  color: var(--muted);
 }
