@@ -1,5 +1,10 @@
 <h2>All Trips</h2>
 
+<!-- מנהל בלבד -->
+@if (isAdmin()) {
+  <button type="button" class="add-trip" (click)="openAdd()">+ Add trip</button>
+}
+
 <app-trip-filters (filterChange)="onFilterChange($event)" />
 
 @if (errorMessage()) {
@@ -10,9 +15,22 @@
 
 <div class="trip-list">
   @for (trip of trips(); track trip.id) {
-    <app-trip-card [trip]="trip" [showAdminActions]="isAdmin()" />
+    <app-trip-card [trip]="trip" [showAdminActions]="isAdmin()" (remove)="askDelete($event)" (edit)="openEdit($event)" />
   }
 </div>
+
+<!-- טופס הוספה / עריכה -->
+@if (isFormOpen()) {
+  <app-trip-form [trip]="tripToEdit()" (saved)="onSaved()" (cancelled)="closeForm()" />
+}
+
+<!-- חלון "בטוח?" - מופיע רק כשיש טיול למחיקה -->
+@if (tripToDelete(); as trip) {
+  <app-confirm-dialog
+    [message]="'Delete the trip ' + trip.name + '? Are you sure?'"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()" />
+}
 
 <!-- under the list: "Loading..." while waiting, otherwise the button (only if there are more pages) -->
 <div class="load-more">

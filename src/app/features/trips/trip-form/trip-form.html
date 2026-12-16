@@ -1,0 +1,58 @@
+<div class="backdrop">
+  <form class="trip-form" [formGroup]="tripForm" (ngSubmit)="save()">
+    <h2>{{ isEdit() ? 'Edit trip' : 'Add trip' }}</h2>
+
+    <label for="name">Name</label>
+    <input id="name" formControlName="name" />
+    @if (hasError('name')) { <small class="error">Name is required (up to 100 characters)</small> }
+
+    <label for="destination">Destination</label>
+    <input id="destination" formControlName="destination" />
+    @if (hasError('destination')) { <small class="error">Destination is required (up to 100 characters)</small> }
+
+    <div class="row">
+      <div>
+        <label for="date">Date</label>
+        <input id="date" type="date" formControlName="date" />
+        @if (hasError('date')) { <small class="error">Choose a date that is not in the past</small> }
+      </div>
+      <div>
+        <label for="price">Price per person</label>
+        <input id="price" type="number" min="0" formControlName="price" />
+        @if (hasError('price')) { <small class="error">Price between 0 and 100000</small> }
+      </div>
+      <div>
+        <label for="maxPeople">Max people</label>
+        <input id="maxPeople" type="number" min="1" formControlName="maxPeople" />
+        @if (hasError('maxPeople')) { <small class="error">Between 1 and 500</small> }
+      </div>
+    </div>
+
+    <label for="imageUrl">Image URL</label>
+    <input id="imageUrl" formControlName="imageUrl" placeholder="https://..." />
+    @if (tripForm.controls.imageUrl.value) {
+      <img class="preview" [src]="tripForm.controls.imageUrl.value" alt="Image preview" />
+    }
+
+    <label for="description">Description</label>
+    <textarea id="description" rows="3" formControlName="description"></textarea>
+    @if (hasError('description')) { <small class="error">Up to 1000 characters</small> }
+
+    <fieldset class="tags">
+      <legend>Tags</legend>
+      @for (tag of tags; track tag.id) {
+        <label class="tag">
+          <input type="checkbox" [checked]="hasTag(tag.id)" (change)="toggleTag(tag.id)" />
+          {{ tag.name }}
+        </label>
+      }
+    </fieldset>
+
+    @if (errorMessage()) { <p class="error">{{ errorMessage() }}</p> }
+
+    <div class="buttons">
+      <button type="button" class="btn-secondary" (click)="cancelled.emit()">Cancel</button>
+      <button type="submit" [disabled]="isSending()">{{ isEdit() ? 'Save changes' : 'Add trip' }}</button>
+    </div>
+  </form>
+</div>

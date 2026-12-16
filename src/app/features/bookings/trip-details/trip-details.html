@@ -7,6 +7,15 @@
     }
 
     <h2>{{ t.name }}</h2>
+
+    <!-- התגיות של הטיול (מגיעות מהשרת כרשימת שמות) -->
+    @if (t.tags.length > 0) {
+      <div class="tags">
+        @for (tag of t.tags; track tag) {
+          <span class="tag">{{ tag }}</span>
+        }
+      </div>
+    }
     <p><strong>Destination:</strong> {{ t.destination }}</p>
     <p><strong>Date:</strong> {{ t.date | date: 'dd/MM/yyyy' }}</p>
     <p><strong>Price per person:</strong> {{ t.price }}</p>

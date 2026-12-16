@@ -6,12 +6,15 @@ import { Trip } from '../../../core/models/trip.model';
 import { TripFilter } from '../../../core/models/trip-filter.model';
 import { TripCard } from '../../../components/trip-card/trip-card';
 import { TripFilters } from '../../../components/trip-filters/trip-filters';
+import { ConfirmDialog } from '../../../components/confirm-dialog/confirm-dialog';
+import { TripForm } from '../trip-form/trip-form';
+import { HttpErrorResponse } from '@angular/common/http';
 
 // how many trips to bring from the server each time
 const PAGE_SIZE = 10;
 
 @Component({
-  imports: [TripCard, TripFilters],
+  imports: [TripCard, TripFilters, ConfirmDialog, TripForm],
   selector: 'app-all-trips',
   styleUrl: './all-trips.css',
   templateUrl: './all-trips.html',
@@ -56,6 +59,70 @@ export class AllTrips implements OnInit {
   // the "Load more trips" button
   loadMore(): void {
     this.loadPage(this.page() + 1);
+  }
+
+  // ---------- הוספה ועריכה ----------
+
+  // האם טופס הטיול פתוח
+  isFormOpen = signal(false);
+  // הטיול שעורכים. null = הוספה של טיול חדש
+  tripToEdit = signal<Trip | null>(null);
+
+  // כפתור "+ Add trip"
+  openAdd(): void {
+    this.tripToEdit.set(null);
+    this.isFormOpen.set(true);
+  }
+
+  // לחיצה על Edit בכרטיס (output בשם edit)
+  openEdit(trip: Trip): void {
+    this.tripToEdit.set(trip);
+    this.isFormOpen.set(true);
+  }
+
+  closeForm(): void {
+    this.isFormOpen.set(false);
+  }
+
+  // הטופס שמר בהצלחה - סוגרים וטוענים מחדש
+  onSaved(): void {
+    this.closeForm();
+    this.loadPage(1);
+  }
+
+  // ---------- מחיקה ----------
+
+  // הטיול שהמנהל רוצה למחוק. null = החלון סגור
+  tripToDelete = signal<Trip | null>(null);
+
+  // לחיצה על Delete בכרטיס (output בשם remove) - פותח את החלון
+  askDelete(trip: Trip): void {
+    this.errorMessage.set('');
+    this.tripToDelete.set(trip);
+  }
+
+  // Cancel בחלון - סוגר בלי למחוק
+  cancelDelete(): void {
+    this.tripToDelete.set(null);
+  }
+
+  // Confirm בחלון - מוחק בשרת וטוען את הרשימה מחדש
+  confirmDelete(): void {
+    const trip = this.tripToDelete();
+    if (!trip) {
+      return;
+    }
+    this.tripToDelete.set(null); // סוגרים את החלון מיד
+
+    this.tripsService.delete(trip.id).subscribe({
+      next: () => this.loadPage(1),
+      // 409 = יש הרשמות, 403 = לא מנהל. השרת שולח טקסט, מציגים אותו
+      error: (err: HttpErrorResponse) => {
+        this.errorMessage.set(
+          typeof err.error === 'string' ? err.error : 'Could not delete the trip, please try again'
+        );
+      },
+    });
   }
 
   private loadPage(page: number): void {
