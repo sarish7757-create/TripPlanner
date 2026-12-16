@@ -1,6 +1,7 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { TripsService } from '../../../core/services/trips.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { Trip } from '../../../core/models/trip.model';
 import { TripFilter } from '../../../core/models/trip-filter.model';
 import { TripCard } from '../../../components/trip-card/trip-card';
@@ -17,6 +18,10 @@ const PAGE_SIZE = 6;
 })
 export class AllTrips implements OnInit {
   private tripsService = inject(TripsService);
+  private authService = inject(AuthService);
+
+  // true when the logged-in user is an admin (a computed signal from the friend's AuthService)
+  isAdmin = this.authService.isAdmin;
 
   // all the trips loaded so far (page 1 + page 2 + ...)
   trips = signal<Trip[]>([]);

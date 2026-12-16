@@ -9,6 +9,18 @@
     <h3>{{ trip().name }}</h3>
     <p class="destination">{{ trip().destination }}</p>
 
-    <a class="view" [routerLink]="['/home/trip-details', trip().id]">View trip</a>
+    <div class="actions">
+      <a class="view" [routerLink]="['/home/trip-details', trip().id]">View trip</a>
+
+      <!-- admin only -->
+      @if (showAdminActions()) {
+        @if (canModify()) {
+          <button type="button" (click)="edit.emit(trip())">Edit</button>
+          <button type="button" class="danger" (click)="remove.emit(trip())">Delete</button>
+        } @else {
+          <small class="locked">Has bookings - cannot edit / delete</small>
+        }
+      }
+    </div>
   </div>
 </article>
