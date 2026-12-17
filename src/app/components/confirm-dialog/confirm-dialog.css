@@ -2,7 +2,8 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(15, 42, 51, 0.5);
+  backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -11,22 +12,50 @@
 
 .dialog {
   background: white;
-  padding: 20px 24px;
-  border-radius: 8px;
-  min-width: 280px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  padding: 28px 28px 22px;
+  border-radius: 20px;
+  width: min(420px, 90vw);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.dialog p {
+  margin: 0 0 22px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.dialog p::before {
+  content: '⚠';
+  display: block;
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 8px;
 }
 
 .buttons {
   display: flex;
-  justify-content: flex-end;
-  gap: 8px;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Cancel = white button, Confirm = red button */
+.buttons button:first-child {
+  background: white;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.buttons button:first-child:hover {
+  background: var(--primary-soft);
+  box-shadow: none;
 }
 
 .confirm {
-  background: #c0392b;
-  color: white;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 4px;
+  background: var(--danger);
+}
+
+.confirm:hover {
+  background: #b91c1c !important;
 }

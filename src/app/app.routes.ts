@@ -17,8 +17,8 @@ export const routes: Routes = [
     children: [
       { path: '', component: Welcome },
        { path: 'all-trips', component: AllTrips },
-       { path: 'my-trips', component: MyTrips },                 // you, later
-       { path: 'trip-details/:id', component: TripDetails },     // you, later
+       { path: 'my-trips', component: MyTrips },                
+       { path: 'trip-details/:id', component: TripDetails },   
     ], },
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: '**', redirectTo: 'login' },

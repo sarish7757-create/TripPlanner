@@ -1,8 +1,5 @@
 import { Component, input, output } from '@angular/core';
 
-// "Are you sure?" popup with Cancel / Confirm.
-// It does not delete anything and does not know what it is asking about -
-// the parent decides when to show it (@if) and what to do with the answer.
 @Component({
   imports: [],
   selector: 'app-confirm-dialog',

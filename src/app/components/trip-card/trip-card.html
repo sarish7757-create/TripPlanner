@@ -1,13 +1,17 @@
 <article class="trip-card">
-  @if (trip().imageUrl) {
-    <img [src]="trip().imageUrl" [alt]="trip().name" />
-  } @else {
-    <div class="no-image">No image</div>
-  }
+  <div class="image-box">
+    @if (trip().imageUrl) {
+      <img [src]="trip().imageUrl" [alt]="trip().name" />
+    } @else {
+      <div class="no-image">✈</div>
+    }
+    <!-- תאריך הטיול על התמונה -->
+    <span class="date-badge">{{ trip().date | date: 'dd MMM yyyy' }}</span>
+  </div>
 
   <div class="card-body">
     <h3>{{ trip().name }}</h3>
-    <p class="destination">{{ trip().destination }}</p>
+    <p class="destination">📍 {{ trip().destination }}</p>
 
     <!-- My Trips בלבד -->
     @if (people() !== null) {
@@ -17,15 +21,17 @@
     <div class="actions">
       <!-- מ-My Trips (people נשלח) מוסיפים ?from=my-trips, כדי שפרטי הטיול יציגו את האזור האישי -->
       <a class="view" [routerLink]="['/home/trip-details', trip().id]"
-         [queryParams]="people() !== null ? { from: 'my-trips' } : {}">View trip</a>
+         [queryParams]="people() !== null ? { from: 'my-trips' } : {}">View trip →</a>
 
       <!-- admin only -->
       @if (showAdminActions()) {
         @if (canModify()) {
-          <button type="button" (click)="edit.emit(trip())">Edit</button>
-          <button type="button" class="danger" (click)="remove.emit(trip())">Delete</button>
+          <div class="admin-buttons">
+            <button type="button" class="btn-secondary small" (click)="edit.emit(trip())">Edit</button>
+            <button type="button" class="btn-danger small" (click)="remove.emit(trip())">Delete</button>
+          </div>
         } @else {
-          <small class="locked">Has bookings - cannot edit / delete</small>
+          <small class="locked">🔒 Has bookings - cannot edit / delete</small>
         }
       }
     </div>

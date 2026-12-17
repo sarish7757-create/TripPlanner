@@ -1,35 +1,48 @@
+/* the whole screen: a mountain picture with a dark layer, and the form in the middle */
 :host {
   display: flex;
   min-height: 100vh;
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: linear-gradient(135deg, #1e3a8a, #2563eb 50%, #0ea5e9);
+  background:
+    linear-gradient(rgba(15, 42, 51, 0.55), rgba(15, 42, 51, 0.55)),
+    url('/images/swiss-alps.jpg') center / cover;
 }
 
 .auth-page {
   width: 100%;
-  max-width: 400px;
-  padding: 36px 32px;
-  background: white;
-  border-radius: 20px;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+  max-width: 420px;
+  padding: 40px 36px;
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
 h1 {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 6px;
+}
+
+h1::before {
+  content: '✈ ';
+  color: var(--primary);
 }
 
 form {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  margin-top: 18px;
+}
+
+label {
+  margin-top: 6px;
 }
 
 form button {
-  margin-top: 14px;
-  padding: 11px;
+  margin-top: 16px;
+  padding: 12px;
 }
 
 p {

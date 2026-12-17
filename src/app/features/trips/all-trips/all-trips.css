@@ -1,17 +1,27 @@
-/* cards side by side; as many columns as fit, each at least 240px wide */
+/* cards side by side; as many columns as fit, each at least 260px wide */
 .trip-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
 }
 
 .load-more {
   display: flex;
   justify-content: center;
-  margin: 20px 0;
+  margin: 28px 0;
 }
 
 .error {
-  color: #c0392b;
+  color: var(--danger);
 }
-.add-trip { margin-bottom: 16px; }
+
+/* admin: "+ Add trip" in orange, so it stands out */
+.add-trip {
+  margin-bottom: 18px;
+  background: var(--accent);
+}
+
+.add-trip:hover:not(:disabled) {
+  background: #ea580c;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+}

@@ -11,22 +11,48 @@
 
 .trip-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+  box-shadow: var(--shadow-hover);
+}
+
+/* the picture, with the date badge on top of it */
+.image-box {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
 }
 
 img,
 .no-image {
   width: 100%;
-  height: 180px;
+  height: 100%;
   object-fit: cover;
+  display: block;
+  transition: transform 0.4s;
+}
+
+.trip-card:hover img {
+  transform: scale(1.05);
 }
 
 .no-image {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
-  color: var(--muted);
+  font-size: 2.5rem;
+  color: white;
+  background: linear-gradient(135deg, var(--primary), #38bdf8);
+}
+
+.date-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--navy);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .card-body {
@@ -42,46 +68,55 @@ h3 {
   font-size: 1.15rem;
 }
 
-.actions {
-  margin-top: 6px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.danger {
-  color: #c0392b;
-}
-
-.locked {
-  color: #888;
-}
-
 .destination {
   margin: 0;
   color: var(--muted);
 }
 
-.view {
-  margin-top: auto;
-  align-self: flex-start;
-  padding: 7px 16px;
-  border-radius: 999px;
-  background: #eff6ff;
-  color: var(--primary);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 0.2s;
-}
-
-.view:hover {
-  background: #dbeafe;
-}
-/* My Trips: כמה אנשים רשמתי */
+/* My Trips: how many people I registered */
 .my-booking {
   margin: 0;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #15803d;
+  color: var(--success);
+}
+
+.actions {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.view {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.view:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.admin-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+button.small {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+
+.locked {
+  color: var(--muted);
+  font-size: 0.8rem;
 }

@@ -1,11 +1,12 @@
 import { Component, computed, input, output } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Trip } from '../../core/models/trip.model';
 
 // One trip card. Used by "All Trips" and by "My Trips".
 // The card only shows the trip it gets and reports clicks - it never calls the server.
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, DatePipe],
   selector: 'app-trip-card',
   styleUrl: './trip-card.css',
   templateUrl: './trip-card.html',

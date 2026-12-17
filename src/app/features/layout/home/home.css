@@ -1,3 +1,4 @@
+/* white header that stays on top while scrolling */
 .site-header {
   position: sticky;
   top: 0;
@@ -5,48 +6,56 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  padding: 14px 32px;
-  background: linear-gradient(90deg, #0f172a, #1e3a8a);
-  color: white;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  padding: 14px 40px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
 }
 
 .brand {
-  font-size: 1.25rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.35rem;
   font-weight: 700;
+  color: var(--primary);
 }
 
 .user-name {
-  color: #cbd5e1;
+  color: var(--muted);
+  font-weight: 500;
 }
 
 nav {
   margin-left: auto;
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
 }
 
 nav a {
-  color: #e2e8f0;
+  color: var(--text);
   text-decoration: none;
-  padding: 7px 14px;
+  padding: 8px 16px;
   border-radius: 999px;
-  font-weight: 500;
-  transition: background 0.2s;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
 }
 
 nav a:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
 }
 
 nav a.active {
-  background: white;
-  color: var(--navy);
+  background: var(--primary);
+  color: white;
+}
+
+nav button {
+  margin-left: 8px;
 }
 
 .page-content {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 32px 24px;
+  padding: 36px 24px 60px;
 }

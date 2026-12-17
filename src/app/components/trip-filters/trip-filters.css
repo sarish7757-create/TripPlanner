@@ -4,17 +4,22 @@
   flex-wrap: wrap;
   gap: 14px;
   align-items: flex-end;
-  padding: 18px 20px;
-  margin-bottom: 24px;
+  padding: 20px 22px;
+  margin-bottom: 28px;
   background: var(--card);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  border-top: 4px solid var(--primary);
 }
 
 label {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+input[type='text'] {
+  width: 170px;
 }
 
 input[type='number'] {
@@ -24,4 +29,5 @@ input[type='number'] {
 .buttons {
   display: flex;
   gap: 8px;
+  margin-left: auto;
 }

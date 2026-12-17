@@ -20,15 +20,15 @@
 /* כרטיסי הטיולים - כמו ב-All Trips */
 .trip-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
 }
 
 /* היסטוריה */
 .history-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
+  gap: 22px;
 }
 
 .history-card {

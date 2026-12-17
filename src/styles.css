@@ -1,16 +1,21 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles - colors, fonts, buttons and fields for the whole site */
 :root {
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
-  --navy: #0f172a;
-  --bg: #f1f5f9;
+  /* palette: sea (teal) + sunset (coral) + sand */
+  --primary: #0e7490;
+  --primary-dark: #155e75;
+  --primary-soft: #e0f2f5;
+  --accent: #f97316;
+  --navy: #0f2a33;
+  --bg: #f8f5f0;
   --card: #ffffff;
-  --text: #1e293b;
-  --muted: #64748b;
-  --border: #e2e8f0;
+  --text: #1f2d33;
+  --muted: #6b7a80;
+  --border: #e6e1d8;
   --danger: #dc2626;
-  --radius: 14px;
-  --shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  --success: #15803d;
+  --radius: 16px;
+  --shadow: 0 6px 24px rgba(15, 42, 51, 0.08);
+  --shadow-hover: 0 14px 34px rgba(15, 42, 51, 0.16);
 }
 
 * {
@@ -22,38 +27,41 @@ body {
   font-family: 'Inter', system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 h1, h2, h3 {
+  font-family: 'Poppins', 'Inter', sans-serif;
   color: var(--navy);
   margin-top: 0;
 }
 
 h2 {
-  font-size: 1.7rem;
+  font-size: 1.9rem;
   font-weight: 700;
+  letter-spacing: -0.5px;
 }
 
 a {
   color: var(--primary);
 }
 
-/* buttons */
+/* ---------- buttons ---------- */
 button {
   font: inherit;
   font-weight: 600;
-  padding: 9px 20px;
-  border: none;
-  border-radius: 10px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
   background: var(--primary);
   color: white;
   cursor: pointer;
-  transition: background 0.2s, transform 0.1s;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
 }
 
 button:hover:not(:disabled) {
   background: var(--primary-dark);
+  box-shadow: 0 4px 12px rgba(14, 116, 144, 0.3);
 }
 
 button:active:not(:disabled) {
@@ -61,18 +69,21 @@ button:active:not(:disabled) {
 }
 
 button:disabled {
-  background: #cbd5e1;
+  background: #cbd5d8;
   cursor: not-allowed;
 }
 
 button.btn-secondary {
   background: white;
   color: var(--text);
-  border: 1px solid var(--border);
+  border-color: var(--border);
 }
 
 button.btn-secondary:hover:not(:disabled) {
-  background: #f8fafc;
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-dark);
+  box-shadow: none;
 }
 
 button.btn-danger {
@@ -81,14 +92,15 @@ button.btn-danger {
 
 button.btn-danger:hover:not(:disabled) {
   background: #b91c1c;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
 }
 
-/* fields */
+/* ---------- form fields ---------- */
 input, select, textarea {
   font: inherit;
-  padding: 9px 12px;
+  padding: 10px 14px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   background: white;
   color: var(--text);
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -97,7 +109,7 @@ input, select, textarea {
 input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.15);
 }
 
 input.ng-invalid.ng-touched {
@@ -105,8 +117,8 @@ input.ng-invalid.ng-touched {
 }
 
 label {
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--muted);
 }
 
