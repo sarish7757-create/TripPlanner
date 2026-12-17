@@ -9,8 +9,15 @@
     <h3>{{ trip().name }}</h3>
     <p class="destination">{{ trip().destination }}</p>
 
+    <!-- My Trips בלבד -->
+    @if (people() !== null) {
+      <p class="my-booking">✔ You registered {{ people() }} {{ people() === 1 ? 'person' : 'people' }}</p>
+    }
+
     <div class="actions">
-      <a class="view" [routerLink]="['/home/trip-details', trip().id]">View trip</a>
+      <!-- מ-My Trips (people נשלח) מוסיפים ?from=my-trips, כדי שפרטי הטיול יציגו את האזור האישי -->
+      <a class="view" [routerLink]="['/home/trip-details', trip().id]"
+         [queryParams]="people() !== null ? { from: 'my-trips' } : {}">View trip</a>
 
       <!-- admin only -->
       @if (showAdminActions()) {

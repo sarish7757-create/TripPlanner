@@ -78,3 +78,10 @@ h3 {
 .view:hover {
   background: #dbeafe;
 }
+/* My Trips: כמה אנשים רשמתי */
+.my-booking {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #15803d;
+}

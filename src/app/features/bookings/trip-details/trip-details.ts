@@ -1,5 +1,7 @@
 import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { DatePipe, Location } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { ConfirmDialog } from '../../../components/confirm-dialog/confirm-dialog';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TripsService } from '../../../core/services/trips.service';
@@ -9,7 +11,7 @@ import { Booking } from '../../../core/models/booking.model';
 
 
 @Component({
-  imports: [ReactiveFormsModule, DatePipe],
+  imports: [ReactiveFormsModule, DatePipe, RouterLink, ConfirmDialog],
   selector: 'app-trip-details',
   styleUrl: './trip-details.css',
   templateUrl: './trip-details.html',
@@ -21,6 +23,9 @@ export class TripDetails implements OnInit{
 
   // trip id from the URL: /home/trip-details/:id
   id = input.required<string>();
+
+  // ?from=my-trips בכתובת - הגענו מ-My Trips, אז מציגים את האזור האישי המלא
+  from = input<string>();
 
   trip = signal<Trip | null>(null);
   myBooking = signal<Booking | null>(null);
@@ -53,6 +58,15 @@ export class TripDetails implements OnInit{
       },
       error: (err: HttpErrorResponse) => this.handleError(err),
     });
+  }
+
+  // האם חלון "בטוח?" של ביטול ההרשמה פתוח
+  showCancelConfirm = signal(false);
+
+  // לחצו Confirm בחלון - סוגרים אותו ומבטלים באמת
+  confirmCancel(): void {
+    this.showCancelConfirm.set(false);
+    this.cancel();
   }
 
   cancel(): void {

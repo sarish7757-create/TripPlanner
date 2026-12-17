@@ -17,6 +17,9 @@ export class TripCard {
   // only "All Trips" sets it to true, and only for an admin. default: false
   showAdminActions = input(false);
 
+  // רק ב-My Trips: כמה אנשים המשתמש רשם לטיול. null = לא מציגים
+  people = input<number | null>(null);
+
   // tell the parent page which trip the admin wants to edit / delete
   edit = output<Trip>();
   remove = output<Trip>();

@@ -1,24 +1,62 @@
 <h2>My Trips</h2>
 
-<!-- TODO: when friend's component is ready:
-<app-trip-filters (filterChange)="onFilterChange($event)" />
--->
+<!-- לשוניות -->
+<div class="tabs">
+  <button type="button" [class.active]="tab() === 'my'" (click)="tab.set('my')">My Trips</button>
+  <button type="button" [class.active]="tab() === 'history'" (click)="tab.set('history')">
+    History ({{ pastOrCancelled().length }})
+  </button>
+</div>
 
-@if (isLoading()) {
-  <p>Loading...</p>
-} @else if (errorMessage()) {
-  <p class="error">{{ errorMessage() }}</p>
-} @else if (shownTrips().length === 0) {
-  <p>No trips to show.</p>
+@if (tab() === 'my') {
+  <!-- בדיוק כמו All Trips: אותו סינון ואותו כרטיס -->
+  <app-trip-filters (filterChange)="onFilterChange($event)" />
+
+  @if (isLoading()) {
+    <p>Loading...</p>
+  } @else if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  } @else if (shownTrips().length === 0) {
+    <p>No trips to show.</p>
+  } @else {
+    <div class="trip-list">
+      @for (trip of shownTrips(); track trip.id) {
+        <app-trip-card [trip]="trip" [people]="peopleFor(trip.id)" />
+      }
+    </div>
+  }
 } @else {
-  <div class="trip-list">
-    @for (trip of shownTrips(); track trip.id) {
-      <!-- TEMP until trip-card is ready; then replace this <div> with:
-           <app-trip-card [trip]="trip" /> -->
-      <div class="temp-card">
-        <strong>{{ trip.name }}</strong> - {{ trip.destination }} - {{ trip.date | date: 'dd/MM/yyyy' }}
-        <a [routerLink]="['/home/trip-details', trip.id]">View</a>
-      </div>
-    }
-  </div>
+  <!-- היסטוריה: טיולים שעברו והזמנות שבוטלו -->
+  @if (historyError()) {
+    <p class="error">{{ historyError() }}</p>
+  }
+
+  @if (pastOrCancelled().length === 0) {
+    <p>No history yet.</p>
+  } @else {
+    <div class="history-list">
+      @for (h of pastOrCancelled(); track h.bookingId) {
+        <div class="history-card">
+          <div class="history-top">
+            <h3>{{ h.tripName }}</h3>
+            @if (h.status === 'Cancelled') {
+              <span class="badge cancelled">Cancelled</span>
+            } @else {
+              <span class="badge past">Past trip</span>
+            }
+          </div>
+
+          <p class="muted">{{ h.destination }} · {{ h.tripDate | date: 'dd/MM/yyyy' }}</p>
+          <p>{{ h.people }} {{ h.people === 1 ? 'person' : 'people' }} · Total {{ h.totalPrice }}</p>
+          @if (h.cancelledAt) {
+            <p class="muted">Cancelled on {{ h.cancelledAt | date: 'dd/MM/yyyy' }}</p>
+          }
+
+          <div class="history-actions">
+            <a class="view" [routerLink]="['/home/trip-details', h.tripId]" [queryParams]="{ from: 'my-trips' }">View trip</a>
+          </div>
+        </div>
+      }
+    </div>
+  }
 }

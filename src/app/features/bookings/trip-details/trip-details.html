@@ -26,8 +26,19 @@
 
     <section class="booking-area">
       @if (myBooking(); as booking) {
-        <p>You are registered for {{ booking.people }} people.</p>
-        <button type="button" class="btn-danger" (click)="cancel()" [disabled]="isSending()">Cancel registration</button>
+        @if (from() === 'my-trips') {
+          <!-- האזור האישי - רק כשנכנסים מ-My Trips -->
+          <h3 class="my-booking-title">✔ My booking</h3>
+          <p>You are registered for <strong>{{ booking.people }}</strong> {{ booking.people === 1 ? 'person' : 'people' }}.</p>
+          <p>Total price: <strong>{{ booking.totalPrice }}</strong></p>
+          <p class="booked-on">Booked on {{ booking.createdAt | date: 'dd/MM/yyyy' }}</p>
+          <!-- לא מבטלים מיד - קודם שואלים "בטוח?" -->
+          <button type="button" class="btn-danger" (click)="showCancelConfirm.set(true)" [disabled]="isSending()">Cancel registration</button>
+        } @else {
+          <!-- מ-All Trips: רק הודעה וקישור ל-My Trips. ביטול אפשר רק משם -->
+          <p>✔ You are registered to this trip.</p>
+          <a routerLink="/home/my-trips">Manage it in My Trips</a>
+        }
       } @else if (t.isRegistrationClosed) {
         <p>Registration for this trip is closed.</p>
       } @else {
@@ -50,4 +61,12 @@
   <p class="error">{{ errorMessage() }}</p>
 } @else {
   <p>Loading...</p>
+}
+
+<!-- אותו חלון "בטוח?" כמו במחיקת טיול ב-All Trips -->
+@if (showCancelConfirm()) {
+  <app-confirm-dialog
+    message="Cancel your registration to this trip? Are you sure?"
+    (confirmed)="confirmCancel()"
+    (cancelled)="showCancelConfirm.set(false)" />
 }

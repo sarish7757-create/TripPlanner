@@ -35,7 +35,7 @@
       } @else if (registerForm.controls.password.hasError('minlength')) {
         <small class="error">Password must be at least 8 characters</small>
       } @else if (registerForm.controls.password.hasError('pattern')) {
-        <small class="error">Password must include uppercase, lowercase, digit and special character</small>
+        <small class="error">Password must include at least one English letter and one digit</small>
       }
     }
 

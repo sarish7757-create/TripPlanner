@@ -38,7 +38,8 @@ export class Register {
         validators: [
           Validators.required,
           Validators.minLength(8),
-          Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d]).+$/),
+          // לפי הדרישה: לפחות אות אחת באנגלית וספרה אחת
+          Validators.pattern(/^(?=.*[A-Za-z])(?=.*\d).+$/),
         ],
       }),
       verifyPassword: new FormControl('', {
